@@ -10,6 +10,29 @@ $(call inherit-product, device/xiaomi/sm8750-common/common.mk)
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/xiaomi/haotian/haotian-vendor.mk)
 
+# Fingerprint
+# Both ultrasonic sensor vendors (Qualcomm QFS4008 / Goodix) are supported by
+# the generic hardware/xiaomi AIDL wrapper, and both stock HAL modules use the
+# Xiaomi V2 legacy ABI.
+$(call soong_config_set,XIAOMI_BIOMETRICS_FINGERPRINT,IMPL_VER,V2)
+
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.fingerprint-service.xiaomi \
+    libudfpshandler
+
+# AIDL NDK libraries the stock HAL modules link against
+PRODUCT_PACKAGES += \
+    android.hardware.biometrics.common-V4-ndk.vendor \
+    android.hardware.biometrics.fingerprint-V5-ndk.vendor \
+    android.hardware.keymaster-V4-ndk.vendor
+
+# Extension services registered by the stock HAL modules
+ODM_MANIFEST_FILES += \
+    device/xiaomi/haotian/vintf/manifest_fingerprint.xml
+
+PRODUCT_COPY_FILES += \
+    frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
+
 # Overlays
 PRODUCT_PACKAGES += \
     ApertureResHaotian \

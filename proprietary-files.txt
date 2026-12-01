@@ -2761,6 +2761,11 @@ odm/lib64/libmmcamera_pdpc.so
 odm/lib64/hw/fingerprint.goodix_us.so:odm/lib64/hw/fingerprint.goodix_us.default.so;DISABLE_DEPS
 odm/lib64/hw/fingerprint.qcom_us.so:odm/lib64/hw/fingerprint.qcom_us.default.so;DISABLE_DEPS
 odm/lib64/libgf_hal.so;DISABLE_DEPS
+# Fingerprint: libraries the stock qcom_us HAL module (Qualcomm QFS4008 route)
+# links against. The goodix_us route only needs libgf_hal, listed above.
+vendor/lib64/vendor.qti.hardware.fingerprint-V1-ndk.so;DISABLE_DEPS
+vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so;DISABLE_DEPS
+odm/lib64/libqc_hal.so;DISABLE_DEPS
 odm/lib64/libmmfp.so;DISABLE_DEPS
 odm/lib64/libmorpho_Depurple.so
 odm/lib64/libocr_api.so
