@@ -5,8 +5,10 @@
 -->
 <resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
 
-    <!-- Stock haotian status bar top padding. -->
-    <dimen name="status_bar_padding_top">38.0px</dimen>
+    <!-- HyperOS centers the status bar contents inside the 169px tall bar.
+         AOSP's status_bar_padding_top is an offset applied on top of that
+         centering, so it must stay 0 to reproduce the stock look. -->
+    <dimen name="status_bar_padding_top">0.0px</dimen>
 
     <!-- Stock haotian status bar horizontal padding. -->
     <dimen name="status_bar_padding_start">4.0px</dimen>
