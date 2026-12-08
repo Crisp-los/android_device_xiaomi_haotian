@@ -36,6 +36,10 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # The stereo calibration library uses the NDK std::__ndk1 ABI.
+    'odm/lib64/libmiStereoCalibLib_qual.so': blob_fixup()
+        .add_needed('libc++_shared.so'),
+
     (
         'vendor/lib64/libopencv_imgproc_se.so',
         'vendor/lib64/libopencv_core_se.so',
@@ -84,7 +88,6 @@ blob_fixups: blob_fixups_user_type = {
         'odm/lib64/libmi_supernight_raw.so',
         'odm/lib64/libFS.so',
         'odm/lib64/librfs_warp.so',
-        'odm/lib64/libmiStereoCalibLib_qual.so',
         'odm/lib64/libHISCppAlgos.so',
     ): blob_fixup()
         .remove_needed('libc++_shared.so'),
@@ -174,7 +177,8 @@ blob_fixups: blob_fixups_user_type = {
         'odm/lib64/camera/plugins/com.xiaomi.plugin.offlinetintlesshdr.so',
         'odm/lib64/camera/plugins/com.xiaomi.plugin.offlineyuvreprocess.so',
         'odm/lib64/camera/plugins/com.xiaomi.plugin.offlineyuvsplit.so',
-    ): blob_fixup(),
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2_camera.so'),
 
     'vendor/lib64/libultrahdr_haotian.so': blob_fixup()
         .replace_needed(

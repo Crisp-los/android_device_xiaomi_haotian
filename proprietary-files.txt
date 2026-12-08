@@ -2530,6 +2530,7 @@ odm/lib64/camera/zsl/com.xiaomi.zsl.single.so
 odm/lib64/camera/zsl/com.xiaomi.zsl.sr.so
 
 # Camera ODM
+odm/lib64/libc++_shared.so
 odm/bin/hw/misensor_camera
 odm/bin/hw/vendor.qti.camera.provider-service_64
 odm/lib64/camx.device-impl.so
@@ -2843,6 +2844,8 @@ vendor/lib64/vendor.xiaomi.hardware.camera.synthetic-V1-ndk.so
 vendor/lib64/vendor.xiaomi.sensor.camera-V1-ndk.so
 
 # Camera Firmware
+odm/firmware/CAMERA_ICP.mbn
+odm/firmware/CAMERA_ICP_1.mbn
 
 # Displayfeature (configs)
 odm/etc/disp0/mdss_dsi_o2_42_02_0a_dsc_cmd/cct_pcc.txt
@@ -3064,3 +3067,6 @@ vendor/lib64/libjpegencoder.so:vendor/lib64/libjpegencoder_haotian.so;FIX_SONAME
 vendor/lib64/libultrahdr.so:vendor/lib64/libultrahdr_haotian.so;FIX_SONAME
 vendor/lib64/vendor.xiaomi.hardware.camera.companion-impl.so
 vendor/lib64/vendor.xiaomi.hardware.camera.companion-V1-ndk.so
+
+# Camera XML ABI compatibility
+vendor/lib64/libtinyxml2.so:vendor/lib64/libtinyxml2_camera.so;FIX_SONAME

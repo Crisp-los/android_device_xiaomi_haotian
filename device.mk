@@ -10,6 +10,13 @@ $(call inherit-product, device/xiaomi/sm8750-common/common.mk)
 # Get non-open-source specific aspects
 $(call inherit-product, vendor/xiaomi/haotian/haotian-vendor.mk)
 
+# Camera
+PRODUCT_COPY_FILES += \
+    device/xiaomi/haotian/configs/init/vendor.qti.camera.provider-service_64.rc:$(TARGET_COPY_OUT_ODM)/etc/init/vendor.qti.camera.provider-service_64.rc
+
+ODM_MANIFEST_FILES += \
+    device/xiaomi/haotian/vintf/manifest_camera.xml
+
 # Fingerprint
 # Both ultrasonic sensor vendors (Qualcomm QFS4008 / Goodix) are supported by
 # the generic hardware/xiaomi AIDL wrapper, and both stock HAL modules use the
