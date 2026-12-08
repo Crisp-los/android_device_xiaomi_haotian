@@ -5,8 +5,10 @@
 -->
 <resources>
 
-    <!-- Use the back ambient light sensor used by stock haotian display policy. -->
-    <string name="config_displayLightSensorType" translatable="false">xiaomi.sensor.back_lux</string>
+    <!-- The light sensor that drives auto brightness: the fused (front + back)
+         ambient light sensor exposed by the Xiaomi sensors multihal, as in the
+         Xiaomi 15 device tree (hardware/xiaomi/aidl/sensors/FusedLightSensor.h). -->
+    <string name="config_displayLightSensorType" translatable="false">org.lineageos.sensor.fused_light</string>
 
     <!-- Stock haotian screen brightness configuration. -->
     <integer name="config_screenBrightnessDim">5</integer>
@@ -375,6 +377,7 @@
         <item>5000</item>
         <item>5500</item>
         <item>6000</item>
+        <item>6500</item>
         <item>7000</item>
         <item>7500</item>
         <item>8000</item>

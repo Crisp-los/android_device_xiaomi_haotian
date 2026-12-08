@@ -33,6 +33,12 @@ ODM_MANIFEST_FILES += \
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.fingerprint.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.fingerprint.xml
 
+# Display: stock haotian panel brightness/nits/HBM calibration. Without this
+# the display config falls back to the framework arrays and the auto-brightness
+# mapping is not created.
+PRODUCT_COPY_FILES += \
+    $(LOCAL_PATH)/configs/display/display_id_4630946654109872275.xml:$(TARGET_COPY_OUT_VENDOR)/etc/displayconfig/display_id_4630946654109872275.xml
+
 # Overlays
 PRODUCT_PACKAGES += \
     ApertureResHaotian \
