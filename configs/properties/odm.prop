@@ -1,3 +1,6 @@
+# Audio
+ro.vendor.audio.algorithm.support=Mi
+
 # Bluetooth
 bluetooth.device.default_name=Xiaomi 15 Pro
 
