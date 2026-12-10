@@ -1,10 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Stock haotian status bar height, in physical display pixels.
-         Taken from the stock DevicesAndroidOverlay (same source as the 169px
-         display cutout below); 169px = 45.07dp at 600dpi. -->
-    <dimen name="status_bar_height_default">169px</dimen>
-    <dimen name="status_bar_height_portrait">169px</dimen>
+    <!-- Preserve the stock 169px status bar at 600dpi, and scale with
+         the density when switching to 1080p (450dpi). -->
+    <dimen name="status_bar_height_default">45.066667dp</dimen>
+    <dimen name="status_bar_height_portrait">45.066667dp</dimen>
 
     <!-- Stock haotian rounded-corner radius, in physical display pixels. -->
     <dimen name="rounded_corner_radius">140px</dimen>
