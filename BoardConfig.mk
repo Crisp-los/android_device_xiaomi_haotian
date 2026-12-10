@@ -27,3 +27,6 @@ TARGET_ODM_PROP += $(DEVICE_PATH)/configs/properties/odm.prop
 
 # Inherit from the proprietary version
 include vendor/xiaomi/haotian/BoardConfigVendor.mk
+
+# Device-specific vibrator policy
+BOARD_VENDOR_SEPOLICY_DIRS += $(DEVICE_PATH)/sepolicy/vendor

@@ -3045,3 +3045,8 @@ vendor/lib64/vendor.xiaomi.hardware.camera.companion-V1-ndk.so
 
 # Camera XML ABI compatibility
 vendor/lib64/libtinyxml2.so:vendor/lib64/libtinyxml2_camera.so;FIX_SONAME
+
+# CS40L26 kernel modules
+vendor_dlkm/lib/modules/cl_dsp-core.ko:vendor/etc/vibrator/modules-4k/cl_dsp-core.ko
+vendor_dlkm/lib/modules/cs40l26-core.ko:vendor/etc/vibrator/modules-4k/cs40l26-core.ko
+vendor_dlkm/lib/modules/cs40l26-i2c.ko:vendor/etc/vibrator/modules-4k/cs40l26-i2c.ko

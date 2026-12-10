@@ -1,0 +1,3 @@
+cl_dsp-core.ko:
+cs40l26-core.ko: cl_dsp-core.ko
+cs40l26-i2c.ko: cs40l26-core.ko cl_dsp-core.ko

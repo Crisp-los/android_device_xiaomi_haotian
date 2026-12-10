@@ -1,0 +1,8 @@
+# Discover the CS40L26 force-feedback device and upload/play effects.
+allow hal_vibrator_default input_device:dir r_dir_perms;
+allow hal_vibrator_default input_device:chr_file rw_file_perms;
+allowxperm hal_vibrator_default input_device:chr_file ioctl { 0x4506 0x4520-0x457f 0x4580 0x4581 };
+
+# The HAL optionally reads the driver's vibration completion state.
+allow hal_vibrator_default sysfs:dir r_dir_perms;
+allow hal_vibrator_default sysfs:file r_file_perms;

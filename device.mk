@@ -4,6 +4,9 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+# Select the device-owned Cirrus vibrator instead of the common QTI HAL.
+TARGET_USES_CS40L26_VIBRATOR := true
+
 # Inherit from sm8750-common
 $(call inherit-product, device/xiaomi/sm8750-common/common.mk)
 
@@ -56,3 +59,13 @@ PRODUCT_PACKAGES += \
 # Soong namespaces
 PRODUCT_SOONG_NAMESPACES += \
     $(LOCAL_PATH)
+
+# CS40L26 vibrator
+PRODUCT_PACKAGES += \
+    android.hardware.vibrator-service.xiaomi-sm8750
+
+# Dependency metadata for the stock Cirrus modules (extracted separately).
+PRODUCT_COPY_FILES += \
+    device/xiaomi/haotian/configs/vibrator/modules.dep:$(TARGET_COPY_OUT_VENDOR)/etc/vibrator/modules-4k/modules.dep
+
+PRODUCT_PACKAGES += toolbox_vendor
