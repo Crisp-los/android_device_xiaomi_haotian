@@ -90,8 +90,6 @@ blob_fixups: blob_fixups_user_type = {
         .add_needed('libc++_shared.so'),
 
     (
-        'vendor/lib64/libopencv_imgproc_se.so',
-        'vendor/lib64/libopencv_core_se.so',
         'odm/lib64/libsnpe_config.so',
         'odm/lib64/libMiStereoFactoryCalibAnalyzeBin_qual.so',
     ): blob_fixup()
